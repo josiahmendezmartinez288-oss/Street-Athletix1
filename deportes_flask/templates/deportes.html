@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Deportes | Street Athletix</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+    <header>
+    <div class="logo">
+        <a href="{{ url_for('index') }}" style="text-decoration: none; color: inherit;">STREET<span>ATHLETIX</span></a>
+    </div>
+    <div class="nav-container">
+        <nav>
+            <ul>
+                <li><a href="{{ url_for('index') }}">INICIO</a></li>
+                <li><a href="{{ url_for('tienda') }}">TIENDA</a></li>
+                <li><a href="{{ url_for('deportes') }}">DEPORTES</a></li>
+                <li><a href="{{ url_for('contacto') }}">CONTACTO</a></li>
+            </ul>
+        </nav>
+        <a href="{{ url_for('carrito') }}" class="cart-icon">
+            <i class="fas fa-shopping-cart"></i>
+            <span id="cart-count">0</span>
+        </a>
+    </div>
+</header>
+   <section>
+    <h2 class="section-title">Equípate por Disciplina</h2>
+    <div class="grid-categorias">
+        <a href="{{ url_for('basquetbol') }}" style="text-decoration: none; color: inherit;">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?q=80&w=500" alt="Básquet">
+                <div class="card-info">
+                    <h3>BÁSQUETBOL</h3>
+                    <p style="font-size: 0.7rem; font-weight: normal;">Balones, calzado y jerseys.</p>
+                </div>
+            </div>
+        </a>
+
+        <a href="{{ url_for('running') }}" style="text-decoration: none; color: inherit;">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?q=80&w=500" alt="Running">
+                <div class="card-info">
+                    <h3>RUNNING</h3>
+                    <p style="font-size: 0.7rem; font-weight: normal;">Tecnología transpirable.</p>
+                </div>
+            </div>
+        </a>
+
+        <a href="{{ url_for('gym') }}" style="text-decoration: none; color: inherit;">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=500" alt="Gym">
+                <div class="card-info">
+                    <h3>CROSSFIT / GYM</h3>
+                    <p style="font-size: 0.7rem; font-weight: normal;">Resistencia máxima.</p>
+                </div>
+            </div>
+        </a>
+    </div>
+</section>
+
+ <script>
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+        function addToCart(name, price, img) {
+            cart.push({name, price, img});
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+        }
+
+        function updateCartCount() {
+            document.getElementById('cart-count').innerText = cart.length;
+        }
+        
+        // Cargar contador al iniciar
+        updateCartCount();
+    </script>
+
+    </body>
+</html>

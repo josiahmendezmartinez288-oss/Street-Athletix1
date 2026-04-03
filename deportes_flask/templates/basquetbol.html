@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Básquetbol | Street Athletix</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&family=Roboto:wght@400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+    <header>
+        <div class="logo">STREET<span>ATHLETIX</span></div>
+        <div class="nav-container">
+            <nav>
+                <ul>
+                    <li><a href="{{ url_for('deportes') }}">VOLVER</a></li>
+                </ul>
+            </nav>
+            <a href="{{ url_for('carrito') }}" class="cart-icon">
+            <i class="fas fa-shopping-cart"></i>
+            <span id="cart-count">0</span>
+        </a>
+        </div>
+    </header>
+
+    <section>
+        <h2 class="section-title">Cancha y Calle: Básquetbol</h2>
+        <div class="grid-categorias">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?q=80&w=500" alt="Básquet">
+                <div class="card-info"><h3>Jersey Pro Urban</h3><span class="precio">$35.00</span></div>
+                <button class="btn-add-cart" onclick="addToCart('Jersey Pro Urban', 35, 'https://https://images.unsplash.com/photo-1546519638-68e109498ffc?q=80&w=500')">Agregar</button>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1544441893-675973e31985?q=80&w=500" alt="Balon">
+                <div class="card-info"><h3>Balón Black Edition</h3><span class="precio">$40.00</span></div>
+                <button class="btn-add-cart" onclick="addToCart('Balón Black Edition', 40, 'https://images.unsplash.com/photo-1544441893-675973e31985?q=80&w=500')">Agregar</button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        function addToCart(name, price, img) {
+            cart.push({name, price, img});
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCart();
+        }
+        function updateCart() {
+            const count = document.getElementById('cart-count');
+            count.innerText = cart.length;
+            count.style.transform = "scale(1.5)";
+            setTimeout(() => count.style.transform = "scale(1)", 200);
+        }
+        updateCart();
+    </script>
+</body>
+</html>

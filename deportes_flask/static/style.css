@@ -1,0 +1,300 @@
+
+       :root {
+    --negro: #0a0a0a;
+    --gris-oscuro: #1a1a1a;
+    --blanco: #ffffff;
+    --neon: #ccff00; /* Verde neón llamativo */
+    --rojo: #ff3131;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--negro);
+    color: var(--blanco);
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    font-family: 'Montserrat', sans-serif;
+    text-transform: uppercase;
+}
+
+/* --- Header & Nav --- */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    background: rgba(0,0,0,0.9);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-weight: 900;
+    font-size: 1.5rem;
+    letter-spacing: -1px;
+}
+
+.logo span { color: var(--neon); }
+
+/* Contenedor para alinear Nav y Carrito */
+.nav-container {
+    display: flex;
+    align-items: center;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+}
+
+nav ul li { margin-left: 20px; }
+
+nav ul li a {
+    color: var(--blanco);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: color 0.3s;
+}
+
+nav ul li a:hover { color: var(--neon); }
+
+/* --- NUEVO: Estilo del Icono de Carrito --- */
+.cart-icon {
+    position: relative;
+    margin-left: 25px;
+    color: var(--blanco);
+    font-size: 1.3rem;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.cart-icon:hover {
+    color: var(--neon);
+}
+
+#cart-count {
+    position: absolute;
+    top: -10px;
+    right: -12px;
+    background-color: var(--rojo);
+    color: white;
+    font-size: 0.7rem;
+    font-weight: bold;
+    padding: 2px 6px;
+    border-radius: 50%;
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* --- Hero Section --- */
+.hero {
+    height: 80vh;
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=2070&auto=format&fit=crop'); 
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 0 10%;
+}
+
+.hero h1 {
+    font-size: 4rem;
+    line-height: 1;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    background-color: var(--neon);
+    color: var(--negro);
+    padding: 0 10px;
+}
+
+.btn-main {
+    background-color: var(--rojo);
+    color: white;
+    padding: 15px 40px;
+    text-decoration: none;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: transform 0.3s, background 0.3s;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-main:hover {
+    transform: scale(1.05);
+    background-color: #d22;
+}
+
+/* --- Grid Secciones --- */
+section { padding: 60px 5%; }
+
+.section-title {
+    border-left: 5px solid var(--neon);
+    padding-left: 15px;
+    margin-bottom: 30px;
+    font-size: 2rem;
+}
+
+.grid-categorias {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: var(--gris-oscuro);
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: 0.3s;
+    display: flex;
+    flex-direction: column;
+}
+
+.card:hover {
+    border-color: var(--neon);
+    transform: translateY(-5px);
+}
+
+.card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    filter: grayscale(40%);
+    transition: 0.5s;
+}
+
+.card:hover img { filter: grayscale(0%); }
+
+.card-info {
+    padding: 15px;
+    text-align: center;
+    font-weight: bold;
+}
+
+/* --- NUEVO: Estilo botón Agregar en Card --- */
+.btn-add-cart {
+    background-color: var(--neon);
+    color: var(--negro);
+    border: none;
+    padding: 10px;
+    font-weight: 900;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: auto; /* Empuja el botón al fondo de la card */
+}
+
+.btn-add-cart:hover {
+    background-color: var(--blanco);
+}
+
+/* --- Para tu Deporte --- */
+.deporte-item {
+    position: relative;
+    margin-bottom: 10px;
+}
+
+/* --- Opiniones --- */
+.testimonios {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+}
+
+.testimonio-card {
+    background: #222;
+    padding: 20px;
+    min-width: 300px;
+    border-radius: 5px;
+    font-style: italic;
+}
+
+/* --- Footer --- */
+footer {
+    background: #000;
+    padding: 50px 5%;
+    text-align: center;
+    border-top: 1px solid #333;
+}
+
+.social-icons {
+    margin: 20px 0;
+    font-size: 24px;
+}
+
+.social-icons a {
+    color: var(--blanco);
+    margin: 0 15px;
+    transition: 0.3s;
+}
+
+.social-icons a:hover { color: var(--neon); }
+
+/* Responsivo */
+@media (max-width: 768px) {
+    .hero h1 { font-size: 2.5rem; }
+    header { flex-direction: column; }
+    nav ul { margin-top: 20px; }
+    .nav-container { flex-direction: column; }
+    .cart-icon { margin-top: 15px; margin-left: 0; }
+}
+
+/* Para celulares (Pantallas menores a 768px) */
+@media (max-width: 768px) {
+    
+    /* 1. Ajustar el Header: Ponemos el logo arriba y el menú abajo */
+    header {
+        flex-direction: column;
+        height: auto;
+        padding: 15px;
+    }
+
+    .nav-container nav ul {
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-top: 10px;
+    }
+
+    /* 2. Ajustar las Grids: De 3 columnas a 1 sola columna */
+    .grid-productos, .grid-categorias {
+        grid-template-columns: 1fr !important; /* Una sola fila de productos */
+        padding: 10px;
+    }
+
+    /* 3. Textos más grandes para leer bien en móvil */
+    .section-title {
+        font-size: 1.8rem;
+        text-align: center;
+    }
+
+    /* 4. El Login: En la foto vimos que es pantalla dividida */
+    .login-wrapper {
+        flex-direction: column; /* Apila la imagen y el formulario */
+    }
+    
+    .login-side-image {
+        display: none; /* En celular es mejor ocultar la imagen lateral para ahorrar espacio */
+    }
+}
+
+img {
+    max-width: 100%; /* La imagen nunca será más grande que su contenedor */
+    height: auto;    /* Mantiene la proporción para que no se vea estirada */
+    display: block;
+}

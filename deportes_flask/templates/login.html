@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Street Athletix</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        :root {
+            --negro-puro: #050505;
+            --neon: #ccff00;
+            --rojo: #ff3131;
+        }
+
+        body, html {
+            height: 100%;
+            margin: 0;
+            overflow: hidden;
+            background-color: var(--negro-puro);
+        }
+
+        .login-wrapper {
+            display: flex;
+            height: 100vh;
+            width: 100%;
+        }
+
+        /* Lado Izquierdo: Imagen y Branding */
+        .login-side-image {
+            flex: 1.2;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1000');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 5%;
+            border-right: 2px solid var(--neon);
+        }
+
+        .login-side-image h1 {
+            font-size: 5rem;
+            color: white;
+            line-height: 0.9;
+            margin-bottom: 10px;
+        }
+
+        .login-side-image h1 span { color: var(--neon); }
+
+        /* Lado Derecho: Formulario */
+        .login-side-form {
+            flex: 0.8;
+            background-color: var(--negro-puro);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            position: relative;
+        }
+
+        .form-box {
+            width: 100%;
+            max-width: 380px;
+        }
+
+        .form-box h2 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: white;
+        }
+
+        .form-box p {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 0.9rem;
+        }
+
+        .input-field {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .input-field i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--neon);
+        }
+
+        .input-field input {
+            width: 100%;
+            padding: 15px 15px 15px 45px;
+            background: #111;
+            border: 1px solid #222;
+            border-radius: 4px;
+            color: white;
+            font-family: 'Roboto', sans-serif;
+            transition: 0.3s;
+        }
+
+        .input-field input:focus {
+            border-color: var(--neon);
+            background: #1a1a1a;
+            outline: none;
+            box-shadow: 0 0 10px rgba(204, 255, 0, 0.1);
+        }
+
+        .btn-submit {
+            width: 100%;
+            background-color: var(--rojo);
+            color: white;
+            padding: 16px;
+            border: none;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: 0.4s;
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            background-color: white;
+            color: var(--negro-puro);
+            transform: translateY(-3px);
+        }
+
+        .error-alert {
+            background: rgba(255, 49, 49, 0.1);
+            border-left: 4px solid var(--rojo);
+            color: var(--rojo);
+            padding: 10px;
+            margin-top: 20px;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        @media (max-width: 900px) {
+            .login-side-image { display: none; }
+            .login-side-form { flex: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-wrapper">
+        <div class="login-side-image">
+            <h1>STREET<br><span>ATHLETIX</span></h1>
+            <p style="color: white; font-weight: bold; letter-spacing: 2px;">EL ESTILO NO SE DETIENE</p>
+        </div>
+
+        <div class="login-side-form">
+            <div class="form-box">
+                <h2>BIENVENIDO</h2>
+                <p>Ingresa tus credenciales para acceder al drop.</p>
+
+               <form action="/login" method="POST">
+    <div class="input-field">
+        <i class="fas fa-user"></i>
+        <input type="text" name="username" placeholder="USUARIO" required>
+    </div>
+
+    <div class="input-field">
+        <i class="fas fa-lock"></i>
+        <input type="password" name="password" placeholder="CONTRASEÑA" required>
+    </div>
+
+    <button type="submit" class="btn-submit">INICIAR SESIÓN</button>
+</form>
+
+{% if error %}
+    <p style="color: #ff3131; font-weight: bold; margin-top: 15px; text-align: center;">
+        {{ error }}
+    </p>
+{% endif %}
+            </div>
+        </div>
+    </div>
+</body>
+</html>

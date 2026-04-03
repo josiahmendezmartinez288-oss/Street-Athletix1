@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Contacto | Street Athletix</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        .form-container {
+            max-width: 600px;
+            margin: 50px auto;
+            background: #1a1a1a;
+            padding: 40px;
+            border-top: 4px solid var(--neon);
+        }
+        input, textarea {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 20px;
+            background: #000;
+            border: 1px solid #333;
+            color: white;
+            font-family: inherit;
+        }
+        input:focus { border-color: var(--neon); outline: none; }
+    </style>
+</head>
+<body>
+    <header>
+    <div class="logo">
+        <a href="{{ url_for('index') }}" style="text-decoration: none; color: inherit;">STREET<span>ATHLETIX</span></a>
+    </div>
+    <div class="nav-container">
+        <nav>
+            <ul>
+                <li><a href="{{ url_for('index') }}">INICIO</a></li>
+                <li><a href="{{ url_for('tienda') }}">TIENDA</a></li>
+                <li><a href="{{ url_for('deportes') }}">DEPORTES</a></li>
+                <li><a href="{{ url_for('contacto') }}">CONTACTO</a></li>
+            </ul>
+        </nav>
+        <a href="{{ url_for('carrito') }}" class="cart-icon">
+            <i class="fas fa-shopping-cart"></i>
+            <span id="cart-count">0</span>
+        </a>
+    </div>
+</header>
+    <section>
+        <h2 class="section-title" style="text-align: center;">Únete a la Comunidad</h2>
+        <div class="form-container">
+            <form>
+                <input type="text" placeholder="NOMBRE COMPLETO" required>
+                <input type="email" placeholder="CORREO ELECTRÓNICO" required>
+                <textarea rows="5" placeholder="¿EN QUÉ PODEMOS AYUDARTE?"></textarea>
+                <button type="submit" class="btn-main" style="width: 100%; border: none; cursor: pointer;">ENVIAR MENSAJE</button>
+            </form>
+        </div>
+    </section>
+
+ <script>
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+        function addToCart(name, price, img) {
+            cart.push({name, price, img});
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+        }
+
+        function updateCartCount() {
+            document.getElementById('cart-count').innerText = cart.length;
+        }
+        
+        // Cargar contador al iniciar
+        updateCartCount();
+    </script>
+
+    </body>
+</html>

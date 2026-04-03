@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Tu Carrito | Street Athletix</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+        .cart-item {
+            display: flex; align-items: center; justify-content: space-between;
+            background: var(--gris-oscuro); padding: 20px; margin-bottom: 10px;
+        }
+        .cart-item img { width: 80px; height: 80px; object-fit: cover; }
+        .total-section { text-align: right; margin-top: 30px; font-size: 1.5rem; }
+        .btn-clear { background: var(--rojo); color: white; border: none; padding: 10px; cursor: pointer; }
+    </style>
+
+</head>
+<body>
+    <header>
+        <div class="logo">STREET<span>ATHLETIX</span></div>
+        <nav>
+            <ul>
+                <li><a href="{{ url_for('tienda') }}"><i class="fas fa-arrow-left"></i> VOLVER A TIENDA</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section>
+        <h2 class="section-title">Tu Carrito</h2>
+        <div id="cart-container">
+            </div>
+
+        <div class="total-section">
+            <p>TOTAL: <span id="total-price" style="color: var(--neon); font-weight: bold;">$0</span></p>
+            <br>
+            <button class="btn-add" onclick="alert('¡Gracias por tu compra!')">FINALIZAR COMPRA</button>
+            <button class="btn-clear" onclick="clearCart()">VACIAR CARRITO</button>
+        </div>
+    </section>
+
+    <script>
+        function displayCart() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const container = document.getElementById('cart-container');
+            const totalDisplay = document.getElementById('total-price');
+            let total = 0;
+
+            if (cart.length === 0) {
+                container.innerHTML = "<p style='text-align:center; color:#888;'>Tu carrito está vacío.</p>";
+                totalDisplay.innerText = "$0";
+                return;
+            }
+
+            container.innerHTML = "";
+            cart.forEach((item, index) => {
+                total += item.price;
+                container.innerHTML += `
+                    <div class="cart-item">
+                        <img src="${item.img}" alt="${item.name}" style="width:80px; border-radius:5px;">
+                        <div class="cart-info">
+                            <h3>${item.name}</h3>
+                            <p style="color: var(--neon);">$${item.price}</p>
+                        </div>
+                        <button onclick="removeItem(${index})" style="background:transparent; color:red; border:none; cursor:pointer;">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+            });
+            totalDisplay.innerText = "$" + total;
+        }
+
+        function removeItem(index) {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            cart.splice(index, 1);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            displayCart();
+        }
+
+        function clearCart() {
+            localStorage.removeItem('cart');
+            displayCart();
+        }
+
+        // Ejecutar al cargar la página
+        displayCart();
+    </script>
+</body>
+</html>

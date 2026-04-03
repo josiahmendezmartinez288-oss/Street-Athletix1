@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Running | Street Athletix</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&family=Roboto:wght@400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+    <header>
+        <div class="logo">STREET<span>ATHLETIX</span></div>
+        <div class="nav-container">
+            <nav>
+                <ul>
+                    <li><a href="{{ url_for('deportes') }}">VOLVER</a></li>
+                </ul>
+            </nav>
+            <a href="{{ url_for('carrito') }}" class="cart-icon">
+            <i class="fas fa-shopping-cart"></i>
+            <span id="cart-count">0</span>
+        </a>
+        </div>
+    </header>
+
+    <section>
+        <h2 class="section-title">Dominando el Asfalto: Running</h2>
+        <div class="grid-categorias">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?q=80&w=500" alt="Zapatillas Aero">
+                <div class="card-info">
+                    <h3>Zapatillas Aero Speed</h3>
+                    <span class="precio">$110.00</span>
+                </div>
+                <button class="btn-add-cart" onclick="addToCart('Zapatillas Aero Speed', 110, 'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?q=80&w=500')">Agregar al Carrito</button>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1506152983158-b4a74a01c721?q=80&w=500" alt="Cortavientos">
+                <div class="card-info">
+                    <h3>Cortavientos Reflect</h3>
+                    <span class="precio">$55.00</span>
+                </div>
+                <button class="btn-add-cart" onclick="addToCart('Cortavientos Reflect', 55, 'https://images.unsplash.com/photo-1506152983158-b4a74a01c721?q=80&w=500')">Agregar al Carrito</button>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1530143311094-34d807799e8f?q=80&w=500" alt="Reloj">
+                <div class="card-info">
+                    <h3>Smartwatch Sport V2</h3>
+                    <span class="precio">$85.00</span>
+                </div>
+                <button class="btn-add-cart" onclick="addToCart('Smartwatch Sport V2', 85, 'https://images.unsplash.com/photo-1530143311094-34d807799e8f?q=80&w=500')">Agregar al Carrito</button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        function addToCart(name, price, img) {
+            cart.push({name, price, img});
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCart();
+        }
+        function updateCart() {
+            const count = document.getElementById('cart-count');
+            count.innerText = cart.length;
+            count.style.transform = "scale(1.5)";
+            setTimeout(() => count.style.transform = "scale(1)", 200);
+        }
+        updateCart();
+    </script>
+</body>
+</html>
